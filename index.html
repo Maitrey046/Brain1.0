@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="Explore an interactive, educational 3D model of the human brain and the pathways involved in everyday processes.">
+  <title>Inside the brain — an interactive guide</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Inside the brain home"><span class="brand-mark">◉</span><span>FIELDNOTES <i>/ NEUROSCIENCE</i></span></a>
+    <div class="top-meta"><span class="live-dot"></span> INTERACTIVE ATLAS <span class="meta-divider">·</span> EDUCATIONAL MODEL</div>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span>01</span> A GUIDE TO YOUR BRAIN</div>
+      <h1 id="page-title">A small universe,<br><em>inside your head.</em></h1>
+      <p class="intro-copy">Turn the model, meet the regions, and follow a few of the pathways that help us sense, move, remember, and focus.</p>
+    </section>
+
+    <section class="workspace" aria-label="Interactive brain explorer">
+      <div class="model-panel">
+        <div class="panel-head"><div><span class="eyebrow"><span>FIG. 01</span> THE HUMAN BRAIN</span><h2>Explore the model</h2></div><span class="view-tag"><span class="live-dot"></span> <span id="view-status">WHOLE BRAIN</span></span></div>
+        <div class="stage-wrap">
+          <div id="stage" class="stage" role="application" aria-label="Interactive three-dimensional brain. Drag to rotate, scroll or pinch to zoom, and use arrow keys to rotate.">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div id="canvas-host" class="canvas-host"></div>
+            <div id="region-labels" class="region-labels" aria-hidden="true"></div>
+            <div id="fallback" class="fallback" hidden><span class="fallback-icon">◉</span><strong>3D view unavailable</strong><span>You can still explore every region and process using the guide below.</span></div>
+            <div class="orientation" aria-hidden="true"><span>ANTERIOR</span><i></i><span>POSTERIOR</span></div>
+            <div class="drag-hint" id="drag-hint"><span>↔</span> DRAG TO ROTATE</div>
+            <div class="model-credit">SCHEMATIC MODEL <span>·</span> NOT TO SCALE</div>
+          </div>
+          <div class="toolbar" aria-label="Model controls">
+            <button id="reset-camera" class="tool-button" type="button" title="Reset camera"><span aria-hidden="true">⟳</span><span>Reset view</span></button>
+            <button id="whole-brain" class="tool-button active" type="button" title="Show whole brain"><span aria-hidden="true">◉</span><span>Whole brain</span></button>
+            <button id="toggle-labels" class="tool-button active" type="button" aria-pressed="true" title="Show or hide labels"><span aria-hidden="true">Aa</span><span>Labels</span></button>
+            <span class="toolbar-spacer"></span><span class="zoom-note">Scroll or pinch to zoom</span>
+          </div>
+          <div class="legend" aria-label="Color legend"><span class="legend-title">REGIONS</span><span><i class="swatch" style="--swatch:#df7965"></i>Cortex</span><span><i class="swatch" style="--swatch:#57a89e"></i>Memory</span><span><i class="swatch" style="--swatch:#d3a44d"></i>Emotion</span><span><i class="swatch" style="--swatch:#7886bd"></i>Relay</span><span><i class="swatch" style="--swatch:#53637d"></i>Movement & balance</span><span class="legend-title path-legend-title">PATHWAYS</span><span><i class="path-swatch" style="--swatch:#587a63"></i>Sensory</span><span><i class="path-swatch" style="--swatch:#4e7a9b"></i>Movement</span><span><i class="path-swatch" style="--swatch:#57a89e"></i>Memory</span><span><i class="path-swatch" style="--swatch:#c9894f"></i>Emotion</span><span><i class="path-swatch" style="--swatch:#796ba8"></i>Attention</span></div>
+        </div>
+        <div class="model-note"><span class="note-mark">i</span><p>This is an <strong>educational model</strong>. Brain structures are simplified, and activity pathways illustrate a few connections rather than every detail of real brain function.</p></div>
+      </div>
+
+      <aside class="guide-panel" aria-label="Brain region guide and process explorer">
+        <section class="region-section"><div class="section-kicker">02 <span>REGION GUIDE</span></div><h2>Get to know the parts</h2><p class="section-description">Choose a region to highlight it and learn what it does.</p>
+          <label class="sr-only" for="region-select">Choose a brain region</label><select id="region-select" class="mobile-region-select"><option value="">Choose a region…</option><option value="frontal">Frontal lobe</option><option value="parietal">Parietal lobe</option><option value="temporal">Temporal lobe</option><option value="occipital">Occipital lobe</option><option value="cerebellum">Cerebellum</option><option value="brainstem">Brainstem</option><option value="hippocampus">Hippocampus</option><option value="amygdala">Amygdala</option><option value="thalamus">Thalamus</option></select>
+          <ul class="region-list" id="region-list">
+            <li><button type="button" data-region="frontal"><i style="--swatch:#df7965"></i><span>Frontal lobe<small>Planning · voluntary movement</small></span><b>↗</b></button></li>
+            <li><button type="button" data-region="parietal"><i style="--swatch:#e3aa8e"></i><span>Parietal lobe<small>Touch · spatial awareness</small></span><b>↗</b></button></li>
+            <li><button type="button" data-region="temporal"><i style="--swatch:#c18b68"></i><span>Temporal lobe<small>Hearing · language</small></span><b>↗</b></button></li>
+            <li><button type="button" data-region="occipital"><i style="--swatch:#d9887d"></i><span>Occipital lobe<small>Visual processing</small></span><b>↗</b></button></li>
+            <li><button type="button" data-region="cerebellum"><i style="--swatch:#53637d"></i><span>Cerebellum<small>Balance · coordination</small></span><b>↗</b></button></li>
+            <li><button type="button" data-region="brainstem"><i style="--swatch:#79849b"></i><span>Brainstem<small>Breathing · basic functions</small></span><b>↗</b></button></li>
+            <li><button type="button" data-region="hippocampus"><i style="--swatch:#57a89e"></i><span>Hippocampus<small>Learning · memory formation</small></span><b>↗</b></button></li>
+            <li><button type="button" data-region="amygdala"><i style="--swatch:#d3a44d"></i><span>Amygdala<small>Emotional significance</small></span><b>↗</b></button></li>
+            <li><button type="button" data-region="thalamus"><i style="--swatch:#7886bd"></i><span>Thalamus<small>Sensory relay · alertness</small></span><b>↗</b></button></li>
+          </ul>
+          <article id="region-detail" class="detail-card" aria-live="polite"><div class="detail-top"><span id="detail-index">REGION 01</span><span id="detail-chip" class="detail-chip">CORTEX</span></div><h3 id="detail-name">Frontal lobe</h3><p class="detail-location" id="detail-location">Front of the brain, behind the forehead.</p><p id="detail-function">Helps with planning, decision-making, voluntary movement, and aspects of language.</p></article>
+        </section>
+        <section class="process-section"><div class="section-kicker">03 <span>FOLLOW A PROCESS</span></div><h2>See the brain in action</h2><p class="section-description">Choose a sequence to trace a simplified pathway.</p>
+          <label class="sr-only" for="process-select">Choose a brain process</label><select id="process-select" class="process-select"><option value="sensory">Sensory input</option><option value="movement">Making a movement</option><option value="memory">Forming a memory</option><option value="emotion">Emotional response</option><option value="attention">Focused attention</option></select>
+          <div class="process-card"><div class="process-title-row"><span class="process-icon" id="process-icon">⌖</span><div><span id="process-category" class="process-category">A MOMENT OF SENSATION</span><h3 id="process-title">Taking in a new sound</h3></div></div><p id="process-copy">A sound is detected, relayed, and interpreted—while attention helps decide what matters.</p>
+            <div class="sequence" id="sequence" aria-label="Process stages"></div>
+            <div class="sequence-actions"><button type="button" id="play-sequence" class="play-button"><span aria-hidden="true">▶</span> <span id="play-label">Play sequence</span></button><span id="sequence-status" class="sequence-status" aria-live="polite">READY</span></div>
+            <div class="sequence-explainer" id="sequence-explainer" aria-live="polite">Select a step or play the sequence to follow the pathway.</div>
+          </div>
+        </section>
+      </aside>
+    </section>
+    <section class="footer-note"><span>KEEP EXPLORING</span><p>The brain works as a connected system. A single experience usually involves many regions communicating at once.</p><button id="footer-reset" type="button">Return to whole brain <span>↗</span></button></section>
+  </main>
+  <footer class="site-footer"><span>FIELDNOTES <i>/ NEUROSCIENCE</i></span><span>MADE FOR CURIOUS MINDS <span class="footer-dot">·</span> LEARNING MODEL, NOT MEDICAL ADVICE</span></footer>
+</body>
+</html>
